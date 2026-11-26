@@ -90,3 +90,18 @@ pkg_deb() {
             || echo "    [!] $p unavailable, skipping"
     done
 }
+
+# Configure the shared [noobmaisfier] Arch pacman repository idempotently.
+ensure_noobmaisfier_repo() {
+    [[ "${ID86_DISTRO:-}" == arch ]] || return 1
+    command -v pacman >/dev/null 2>&1 || return 1
+    if ! grep -qE '^[[:space:]]*\[noobmaisfier\][[:space:]]*$' /etc/pacman.conf 2>/dev/null; then
+        echo "==> Adding [noobmaisfier] pacman repository to /etc/pacman.conf..."
+        sudo tee -a /etc/pacman.conf >/dev/null <<'EOF'
+
+[noobmaisfier]
+SigLevel = Optional TrustAll
+Server = https://github.com/noobmaisfier/repo/releases/download/$arch
+EOF
+    fi
+}

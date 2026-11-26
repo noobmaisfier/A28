@@ -84,9 +84,11 @@ A28_BIN_TAG=<tag> ./setup.sh
 A28_BIN_BASE=https://mirror.example/a28 ./setup.sh
 ```
 
-swayfs has no prebuilt binary: it links against a pinned wlroots/scenefx and
-installs to `/usr/local`, so it is always built (or skipped) — plan for a long
-`meson` build on Debian, especially on a small VPS.
+On Arch Linux, **swayfs** and **kumi** are also hosted in the shared
+[`noobmaisfier/repo`](https://github.com/noobmaisfier/repo) pacman repository
+(configured automatically on Arch by `setup.sh`). On Debian, swayfs links
+against pinned `wlroots` and installs to `/usr/local`, so it is built from
+source via `meson` (or skipped) — plan for a long build on small VPSes.
 
 ## `setup.sh` or `me.sh`?
 

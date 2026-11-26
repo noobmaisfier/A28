@@ -82,6 +82,22 @@ install_from_source() {
 }
 
 if [[ "$MODE" == binary ]]; then
+    if [[ "$ID86_DISTRO" == arch ]] && ensure_noobmaisfier_repo; then
+        echo "==> Installing Kumi shell from [noobmaisfier] pacman repository..."
+        if sudo pacman -Syu --needed --noconfirm kumi; then
+            mkdir -p "$DEST"
+            for b in "${BINS[@]}"; do
+                if [[ ! -e "$DEST/$b" && -x "/usr/bin/$b" ]]; then
+                    ln -s "/usr/bin/$b" "$DEST/$b"
+                fi
+            done
+            if check_bins; then
+                exit 0
+            fi
+        fi
+        echo "    [!] pacman package unavailable, trying GitHub release asset"
+    fi
+
     echo "==> Installing A28 shell (prebuilt, $A28_BIN_TAG)..."
     if install_binary; then
         if [[ "$ID86_DISTRO" == debian ]]; then

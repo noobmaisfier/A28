@@ -2,8 +2,6 @@
 # MAIN SWAY CONFIGURATION
 ###############################################################################
 
-set $env.XDG_CURRENT_DESKTOP sway
-
 # --- Cursor ---
 # The cursor (Bibata Modern) is chosen per theme in ~/.config/sway/themes/*
 # (Amber for warm themes, Ice for cold dark ones, Classic for GitHub Light).
