@@ -132,16 +132,17 @@ restarted for the new theme to apply.
 
 ## Customizing the shell
 
-The shell is built on the [kumizo](https://github.com/noobmaisfier/kumizo) SDK.
-Its source is vendored in `dotfiles/share/shell/kumi/` and installed to
-`~/.local/share/shell/kumi`; `setup.sh` replaces that copy on every install
-(backup in `~/.backup-A28/<date>/share-shell`) and rebuilds it if needed.
+The shell lives in its own repository,
+[kumi](https://github.com/noobmaisfier/kumi), built on the
+[kumizo](https://github.com/noobmaisfier/kumizo) SDK. `setup.sh` clones it
+into `~/.local/share/shell/kumi` (preserving local edits if it is already a
+git checkout) and on Arch installs prebuilt binaries from `[noobmaisfier]`.
 
-Install it from source rather than from the prebuilt release if you plan to
-edit it: `ID86_SHELL=source ./setup.sh` (the binary mode installs a snapshot
-and does not need cargo).
+Install from source rather than binaries if you plan to edit it directly:
+`ID86_SHELL=source ./setup.sh` (the binary mode does not need cargo).
 
 To modify or extend kumi, see the upstream docs:
+- [kumi README](https://github.com/noobmaisfier/kumi#readme)
 - [kumizo Guide](https://github.com/noobmaisfier/kumizo/blob/main/docs/GUIDE.md)
 - [kumizo API](https://github.com/noobmaisfier/kumizo/blob/main/docs/API.md)
 
@@ -184,6 +185,8 @@ The repository is public: never commit a key. `.gitignore` excludes
 | `Super+d` | Notifications |
 | `Super+v` | Clipboard |
 | `Super+b` | Toggle bar |
+| `Super+e` | Emoji picker |
+| `Super+u` | Focus / Todo / Kanban |
 | `Super+x` | Power menu |
 | `Super+n` | Network manager (iwgtk) |
 | `Super+f` | Toggle fullscreen |
@@ -201,5 +204,6 @@ All keybindings are defined in [`dotfiles/sway/bindings.conf`](dotfiles/sway/bin
 
 ## Links
 
-- Shell: `kumi`, `kumizo`, `kumi-lockscreen`, built from the vendored
-  source in `dotfiles/share/shell/kumi` and installed in `~/.local/bin`.
+- Shell: [`kumi`](https://github.com/noobmaisfier/kumi) (`kumi`, `kumizo`,
+  `kumi-lockscreen`), installed from `[noobmaisfier]` on Arch or cloned into
+  `~/.local/share/shell/kumi` and built into `~/.local/bin`.

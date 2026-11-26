@@ -71,5 +71,5 @@ input type:keyboard {
     xkb_options "compose:ralt,terminate:ctrl_alt_bksp,accessx"
 }
 
-bindsym $mod+u exec pkill -x kumi-lockscreen
+bindsym $mod+Shift+u exec pkill -x kumi-lockscreen
 

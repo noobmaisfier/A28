@@ -62,9 +62,10 @@ if [[ -d "$DOTFILES_DIR/bin" ]]; then
     cp -r "$DOTFILES_DIR/bin/"* "$HOME/.local/bin/"
 fi
 
-# ~/.local/share/shell: vendored shell source + build helper. Replace the
-# whole directory so the code is always the version from this repo; back up
-# the previous one first (excluding build artifacts).
+# ~/.local/share/shell: build/update helpers + Kumi source cloned from
+# https://github.com/noobmaisfier/kumi into ~/.local/share/shell/kumi.
+# Existing un-gitified copies are backed up once; an existing git clone with
+# local edits is left untouched.
 if [[ -d "$DOTFILES_DIR/share/shell" ]]; then
     shell_hash() {
         (cd "$1" && find . -path ./target -prune -o -path ./.git -prune -o \
@@ -73,29 +74,42 @@ if [[ -d "$DOTFILES_DIR/share/shell" ]]; then
     }
 
     shell_target="$HOME/.local/share/shell"
+    kumi_dir="$shell_target/kumi"
     old_hash=""
     installed_hash=""
     [[ -f "$shell_target/.source-hash" ]] && old_hash="$(<"$shell_target/.source-hash")"
-    [[ -e "$shell_target" ]] && installed_hash="$(shell_hash "$shell_target")"
+    [[ -e "$kumi_dir" ]] && installed_hash="$(shell_hash "$kumi_dir")"
 
-    if [[ -e "$shell_target" ]]; then
-        rm -rf "$BACKUP_DIR/share-shell"
-        mkdir -p "$BACKUP_DIR/share-shell"
-        (cd "$shell_target" && tar --exclude=.git --exclude=target -cf - .) \
-            | (cd "$BACKUP_DIR/share-shell" && tar xf -)
-    fi
-    rm -rf "$shell_target"
     mkdir -p "$shell_target"
-    # Copy the source, never build artifacts (.git/target).
-    (cd "$DOTFILES_DIR/share/shell" && tar --exclude=.git --exclude=target -cf - .) \
-        | (cd "$shell_target" && tar xf -)
+    for f in build update README.md; do
+        [[ -e "$DOTFILES_DIR/share/shell/$f" ]] && cp -f "$DOTFILES_DIR/share/shell/$f" "$shell_target/$f"
+    done
+    chmod +x "$shell_target/build" "$shell_target/update" 2>/dev/null || true
 
-    new_hash="$(shell_hash "$shell_target")"
-    printf '%s\n' "$new_hash" > "$shell_target/.source-hash"
-    # Rebuild if the vendored code changed or if the user had edited the
-    # installed copy (which was just replaced and backed up).
-    if [[ "$installed_hash" != "$old_hash" || "$new_hash" != "$old_hash" ]]; then
-        touch "$shell_target/.needs-build"
+    if [[ -d "$kumi_dir/.git" ]]; then
+        if [[ -z "$(git -C "$kumi_dir" status --porcelain 2>/dev/null)" ]]; then
+            git -C "$kumi_dir" pull --ff-only >/dev/null 2>&1 || true
+        else
+            echo "    [!] $kumi_dir has local edits, keeping existing checkout"
+        fi
+    else
+        if [[ -e "$kumi_dir" ]]; then
+            rm -rf "$BACKUP_DIR/share-shell"
+            mkdir -p "$BACKUP_DIR/share-shell"
+            (cd "$kumi_dir" && tar --exclude=.git --exclude=target -cf - .) \
+                | (cd "$BACKUP_DIR/share-shell" && tar xf -)
+            rm -rf "$kumi_dir"
+        fi
+        git clone --depth 1 https://github.com/noobmaisfier/kumi.git "$kumi_dir" \
+            || echo "    [!] could not clone https://github.com/noobmaisfier/kumi.git"
+    fi
+
+    if [[ -d "$kumi_dir" ]]; then
+        new_hash="$(shell_hash "$kumi_dir")"
+        printf '%s\n' "$new_hash" > "$shell_target/.source-hash"
+        if [[ "$installed_hash" != "$old_hash" || "$new_hash" != "$old_hash" ]]; then
+            touch "$shell_target/.needs-build"
+        fi
     fi
 fi
 

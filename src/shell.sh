@@ -2,7 +2,7 @@
 # A28 - Kumi shell (part of the rice: sway binds, bar, lock, MPRIS media).
 # Binary mode installs the A28 prebuilt release (kumi, kumi-lockscreen, kumizo)
 # built by .github/workflows/binaries.yml; source mode compiles the vendored
-# source (dotfiles/share/shell/kumi) with dotfiles/share/shell/build.
+# source (cloned from https://github.com/noobmaisfier/kumi) with dotfiles/share/shell/build.
 # Mode: ID86_SHELL=binary|source|skip (default: binary, falls back to source).
 # Binaries land in ~/.local/bin (absolute paths used by sway).
 set -euo pipefail
@@ -72,9 +72,12 @@ install_from_source() {
         return 1
     fi
     if [[ ! -f "$SRC/Cargo.toml" ]]; then
-        echo "[!] shell source missing: $SRC" >&2
-        echo "    run src/dotfiles.sh first" >&2
-        return 1
+        echo "==> Cloning Kumi source into $SRC..."
+        mkdir -p "$(dirname "$SRC")"
+        git clone --depth 1 https://github.com/noobmaisfier/kumi.git "$SRC" || {
+            echo "[!] shell source missing: $SRC" >&2
+            return 1
+        }
     fi
     SHELL_SRC="$SRC" ID86_PREFIX="$(dirname "$DEST")" bash "$BUILDER" || return 1
     check_bins || return 1
