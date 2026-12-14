@@ -32,8 +32,16 @@ pool_for() {
 trans_for() {
     case "$1" in
         aurora) echo "wave" ;;       # balayage onduleux, hacker
+        mocha) echo "center" ;;      # cercle depuis le centre, doux
         tokyo-night) echo "center" ;; # cercle depuis le centre, neon
         *) echo "simple" ;;           # fondu sobre
+    esac
+}
+
+dur_for() {
+    case "$1" in
+        mocha) echo "1.5" ;;
+        *) echo "" ;;
     esac
 }
 
@@ -50,6 +58,7 @@ theme="mocha"
 [[ -f "$STATE_THEME" ]] && theme="$(cat "$STATE_THEME")"
 pool="$(pool_for "$theme")"
 trans="$(trans_for "$theme")"
+dur="$(dur_for "$theme")"
 dir="$POOL_BASE/$pool"
 
 mapfile -t imgs < <(find "$dir" -maxdepth 1 -type f -o -type l | sort)
@@ -71,5 +80,9 @@ case "$cmd" in
 esac
 
 img="${imgs[$idx]}"
-awww img "$img" --transition-type "$trans"
+if [[ -n "$dur" ]]; then
+    awww img "$img" --transition-type "$trans" --transition-duration "$dur"
+else
+    awww img "$img" --transition-type "$trans"
+fi
 basename "$img" > "$STATE_INDEX"

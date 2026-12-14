@@ -45,6 +45,7 @@ normalize_theme() {
 }
 
 load_theme() {
+    TRANSITION_DURATION=""
     case "$1" in
         flexoki-light|light)
             # official flexoki light.
@@ -80,7 +81,8 @@ load_theme() {
             GTK_CURSOR_SIZE=32
             KUMIZO_THEME="Catppuccin Mocha"
             WALLPAPER=andrea-10.webp
-            TRANSITION=simple
+            TRANSITION=center
+            TRANSITION_DURATION=1.5
             ;;
         aurora)
             # Aurora, the shell's GREEN theme (accent #00E8C6, kumi theme.rs palette).
@@ -520,7 +522,7 @@ apply_theme() {
         setsid -f awww-daemon </dev/null >/dev/null 2>&1
         sleep 1
     }
-    awww img "$HOME/.wallpaper/$WALLPAPER" --transition-type "$TRANSITION" 2>/dev/null || true
+    awww img "$HOME/.wallpaper/$WALLPAPER" --transition-type "$TRANSITION" ${TRANSITION_DURATION:+--transition-duration=$TRANSITION_DURATION} 2>/dev/null || true
     mkdir -p "$HOME/.cache"
     echo "$WALLPAPER" > "$HOME/.cache/awww-index"
 
