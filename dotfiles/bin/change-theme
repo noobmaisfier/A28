@@ -61,7 +61,7 @@ load_theme() {
             GTK_CURSOR=Bibata-Modern-Amber
             GTK_CURSOR_SIZE=28
             KUMIZO_THEME="Flexoki Light"
-            WALLPAPER=flexoki-light.jpg
+            WALLPAPER=pamela-03.webp
             TRANSITION=simple
             ;;
         mocha)
@@ -115,7 +115,7 @@ load_theme() {
             GTK_CURSOR=Bibata-Modern-Classic
             GTK_CURSOR_SIZE=28
             KUMIZO_THEME="GitHub Light"
-            WALLPAPER=github-light.jpg
+            WALLPAPER=pamela-01.webp
             TRANSITION=simple
             ;;
         nord)
@@ -133,7 +133,7 @@ load_theme() {
             GTK_CURSOR=Bibata-Modern-Ice
             GTK_CURSOR_SIZE=32
             KUMIZO_THEME="Nord"
-            WALLPAPER=nord.jpg
+            WALLPAPER=1-nord.png
             TRANSITION=simple
             ;;
         tokyo-night)
