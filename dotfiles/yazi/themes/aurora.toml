@@ -1,6 +1,6 @@
-# Aurora for yazi - aurora shell palette (theme.rs, GREEN accent #00E8C6).
-# Fixed on 2026-10-10 (the old version used the ray-x purple).
-# NO EXISTING PORT, built from the tokyonight_night.toml template.
+# Aurora pour yazi - palette du shell aurora (theme.rs, accent VERT #00E8C6).
+# Corrige le 2026-10-10 (l'ancienne version utilisait le violet ray-x).
+# PAS DE PORT EXISTANT, construit depuis le gabarit tokyonight_night.toml.
 [mgr]
 # NOTE: can be combined with tmTheme (sublime colorshceme file) for preview code highlight
 # syntect_theme = "path/to/tmTheme"

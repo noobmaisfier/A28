@@ -1,6 +1,6 @@
 require("noice").setup {
   lsp = {
-    hover = { enabled = false }, -- Disables the native display
+    hover = { enabled = false }, -- Désactive l'affichage natif
     signature = { enabled = false },
     --   -- override markdown rendering so that **cmp** and other plugins use **Treesitter**
     --   override = {

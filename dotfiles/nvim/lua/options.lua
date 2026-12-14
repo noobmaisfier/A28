@@ -5,16 +5,16 @@ require "nvchad.options"
 local o = vim.o
 o.cursorlineopt = "both" -- to enable cursorline!
 
---o.foldenable = false -- Enable folding when opening a file
--- o.foldmethod = "expr" -- Fold method based on expressions
---o.foldexpr = "nvim_treesitter#foldexpr()" -- Tree-sitter expression
+--o.foldenable = false -- Activer le pliage des l'ouverture d'un fichier
+-- o.foldmethod = "expr" -- Méthode de pliage par expression
+--o.foldexpr = "nvim_treesitter#foldexpr()" -- Expression Tree-sitter
 
 vim.opt.laststatus = 3
 -- vim.g.mcphub_auto_approve = true
 
 vim.diagnostic.config {
-  virtual_text = false, -- disable inline display of errors
-  signs = true, -- you can keep the signs in the gutter
+  virtual_text = false, -- désactive l'affichage inline des erreurs
+  signs = true, -- tu peux garder les signes dans la marge
   underline = true,
   update_in_insert = false,
   severity_sort = true,
@@ -25,7 +25,7 @@ cmp.setup {
   mapping = {
     ["<Down>"] = cmp.mapping.select_next_item(),
     ["<Up>"] = cmp.mapping.select_prev_item(),
-    -- you can keep other mappings like <CR> to confirm the selection
+    -- vous pouvez garder d'autres mappings comme <CR> pour confirmer la sélection
   },
-  -- other options...
+  -- autres options...
 }

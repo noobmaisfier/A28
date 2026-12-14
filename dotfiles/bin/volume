@@ -1,6 +1,6 @@
 #!/bin/bash
-# volume.sh - PipeWire/PulseAudio volume.
-# No notification here: kumizo already shows its OSD (audio service).
+# volume.sh - volume PipeWire/PulseAudio.
+# Pas de notification ici : kumizo affiche deja son OSD (service audio).
 
 # Get volume (0-100)
 get_volume() {
@@ -11,7 +11,7 @@ get_volume() {
     fi
 }
 
-# Get mute status (rc=0 if muted)
+# Get mute status (rc=0 si mute)
 is_muted() {
     if command -v wpctl &> /dev/null; then
         wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q "MUTED"

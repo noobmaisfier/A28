@@ -1,5 +1,5 @@
-# Nord for yazi - NO EXISTING PORT, built from the tokyonight_night.toml template
-# (https://github.com/folke/tokyonight.nvim) with the official Nord palette.
+# Nord pour yazi - PAS DE PORT EXISTANT, construit depuis le gabarit tokyonight_night.toml
+# (https://github.com/folke/tokyonight.nvim) avec la palette Nord officielle.
 [mgr]
 # NOTE: can be combined with tmTheme (sublime colorshceme file) for preview code highlight
 # syntect_theme = "path/to/tmTheme"

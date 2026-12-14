@@ -1,9 +1,9 @@
 " Name:         flexoki_light
 " Description:  Flexoki light for Vim. Port of kepano/flexoki-neovim light variant.
 " URL:          https://stephango.com/flexoki
-" Review:       verified against :help color-schemes, :help highlight, :help cterm-colors,
-"               $VIMRUNTIME/colors/README.txt and lua/flexoki/highlights/base.lua (upstream).
-" Corrections:  see fix/doc notes below.
+" Review:       verifie contre :help color-schemes, :help highlight, :help cterm-colors,
+"               $VIMRUNTIME/colors/README.txt et lua/flexoki/highlights/base.lua (upstream).
+" Corrections:  voir notes fix/doc ci-dessous.
 
 set background=light
 hi clear
@@ -12,15 +12,15 @@ if exists('syntax_on')
   syntax reset
 endif
 
-" fix: g:color_name (singular) does nothing. Doc :help :colorscheme -> it is
-" g:colors_name (plural) that registers the name displayed by :colorscheme.
+" fix: g:color_name (singulier) ne fait rien. Doc :help :colorscheme -> c'est
+" g:colors_name (pluriel) qui enregistre le nom affiche par :colorscheme.
 let g:colors_name = 'flexoki_light'
 
-" doc $VIMRUNTIME/colors/README.txt: a colorscheme must not force
-" 'termguicolors' (it belongs to the vimrc). Already present in ~/.vimrc (set termguicolors).
-" Removes the original set termguicolors block.
+" doc $VIMRUNTIME/colors/README.txt: un colorscheme ne doit pas forcer
+" 'termguicolors' (appartient au vimrc). Deja present dans ~/.vimrc (set termguicolors).
+" Supprime le bloc set termguicolors d'origine.
 
-" Flexoki light (hex values identical to flexoki-neovim palette.lua)
+" Flexoki light (hex identiques a flexoki-neovim palette.lua)
 
 let s:base = {}
 let s:base.flexoki_black       = '#100F0F'
@@ -93,8 +93,8 @@ let s:variants.light.pu_2   = s:base.flexoki_purple_400
 let s:variants.light.ma     = s:base.flexoki_magenta_600
 let s:variants.light.ma_2   = s:base.flexoki_magenta_400
 
-" xterm-256 approximation of each hex (fallback without termguicolors).
-" Doc :help cterm-colors: ctermfg/ctermbg take a number, not a hex.
+" Approximation xterm-256 de chaque hex (fallback sans termguicolors).
+" Doc :help cterm-colors: ctermfg/ctermbg prennent un numero, pas un hex.
 let s:cterm = {}
 let s:cterm['#100F0F'] = '233'
 let s:cterm['#FFFCF0'] = '15'
@@ -131,10 +131,10 @@ let s:cterm['#8B7EC8'] = '104'
 let s:cterm['#A02F6F'] = '125'
 let s:cterm['#CE5D97'] = '168'
 
-" fix/doc :help highlight: a :hi only replaces the fields given, the
-" others are merged with the old ones. The old version only emitted
-" guifg/guibg/gui -> 'Statement' kept the bold/cyan from syncolor by default.
-" So we always emit the complete set (like desert.vim/habamax.vim).
+" fix/doc :help highlight: un :hi ne remplace que les champs donnes, les
+" autres sont fusionnes avec les anciens. L'ancienne version n'emettait que
+" guifg/guibg/gui -> 'Statement' gardait le gras/cyan de syncolor par defaut.
+" On emet donc toujours le jeu complet (comme desert.vim/habamax.vim).
 function! s:Hi(group, opts) abort
   let l:fg  = get(a:opts, 'fg', 'NONE')
   let l:bg  = get(a:opts, 'bg', 'NONE')
@@ -142,7 +142,7 @@ function! s:Hi(group, opts) abort
   let l:gui = get(a:opts, 'style', 'NONE')
   let l:ctermfg = get(a:opts, 'ctermfg', get(s:cterm, toupper(l:fg), 'NONE'))
   let l:ctermbg = get(a:opts, 'ctermbg', get(s:cterm, toupper(l:bg), 'NONE'))
-  " cterm does not know undercurl -> fallback to underline
+  " cterm ne connait pas undercurl -> repli underline
   let l:cterm = l:gui ==# 'undercurl' ? 'underline' : l:gui
   let l:term  = get(a:opts, 'term', 'NONE')
   execute 'hi ' . a:group
@@ -162,13 +162,13 @@ call s:Hi('EndOfBuffer',  {'fg': 'NONE', 'bg': 'NONE'})
 call s:Hi('Conceal',      {'fg': 'NONE', 'bg': 'NONE'})
 call s:Hi('Ignore',       {'fg': 'NONE', 'bg': 'NONE'})
 
-" Spell (faithful to upstream: re-2/ye/gr/pu underlined)
+" Spell (fideles a l'upstream: re-2/ye/gr/pu soulignes)
 call s:Hi('SpellBad',   {'fg': s:variants.light.re_2, 'bg': 'NONE', 'style': 'underline'})
 call s:Hi('SpellCap',   {'fg': s:variants.light.ye,   'bg': 'NONE', 'style': 'underline'})
 call s:Hi('SpellLocal', {'fg': s:variants.light.gr,   'bg': 'NONE', 'style': 'underline'})
 call s:Hi('SpellRare',  {'fg': s:variants.light.pu,   'bg': 'NONE', 'style': 'underline'})
 
-" Search / Diff (faithful to upstream base.lua)
+" Search / Diff (fideles a base.lua upstream)
 call s:Hi('Search',       {'fg': s:variants.light.tx, 'bg': s:variants.light.ye})
 call s:Hi('IncSearch',    {'fg': s:variants.light.tx, 'bg': s:variants.light.ye})
 call s:Hi('CurSearch',    {'fg': s:variants.light.tx, 'bg': s:variants.light.ye_2})
@@ -179,8 +179,8 @@ call s:Hi('DiffChange',   {'fg': s:variants.light.bg_2, 'bg': s:variants.light.p
 call s:Hi('DiffDelete',   {'fg': s:variants.light.bg_2, 'bg': s:variants.light.re})
 call s:Hi('DiffText',     {'fg': s:variants.light.bg,   'bg': s:variants.light.bl_2})
 
-" Text / Syntax (flexoki site mapping: tx-3 comments, ye constants,
-" cy strings, pu numbers, ma booleans, bl identifiers, or functions, gr keywords)
+" Text / Syntax (mapping site flexoki: tx-3 commentaires, ye constantes,
+" cy strings, pu nombres, ma booleens, bl identifiants, or fonctions, gr mots-cles)
 call s:Hi('Comment',      {'fg': s:variants.light.tx_3, 'bg': 'NONE'})
 call s:Hi('Constant',     {'fg': s:variants.light.ye,   'bg': 'NONE'})
 call s:Hi('String',       {'fg': s:variants.light.cy,   'bg': 'NONE'})
@@ -192,9 +192,9 @@ call s:Hi('Float',        {'fg': s:variants.light.pu,   'bg': 'NONE'})
 call s:Hi('Identifier',   {'fg': s:variants.light.bl, 'bg': 'NONE'})
 call s:Hi('Function',     {'fg': s:variants.light.or, 'bg': 'NONE'})
 call s:Hi('Keyword',      {'fg': s:variants.light.gr, 'bg': 'NONE'})
-" fix: the original set Statement to NONE/NONE which, through :hi merging, kept
-" the default bold. Upstream also sets NONE, but in lua the link is total.
-" We link to Keyword like Conditional/Repeat/Label/Exception for consistent rendering.
+" fix: l'original mettait Statement a NONE/NONE qui, par fusion :hi, gardait
+" le gras du defaut. L'upstream met aussi NONE, mais en lua le lien est total.
+" On lie vers Keyword comme Conditional/Repeat/Label/Exception pour un rendu coherent.
 hi! link Statement Keyword
 hi! link Conditional Keyword
 hi! link Repeat Keyword
@@ -223,7 +223,7 @@ hi! link Delimiter Special
 call s:Hi('Error',          {'fg': s:variants.light.re,   'bg': s:variants.light.bg, 'style': 'bold'})
 call s:Hi('Todo',           {'fg': s:variants.light.ma,   'bg': 'NONE', 'style': 'bold'})
 
-" Lines, cursor, visual
+" Lignes, curseur, visuel
 call s:Hi('LineNr',        {'fg': s:variants.light.tx_3, 'bg': 'NONE'})
 call s:Hi('CursorLineNr',  {'fg': s:variants.light.tx,   'bg': 'NONE', 'style': 'bold'})
 call s:Hi('Cursor',        {'fg': s:variants.light.bg,   'bg': s:variants.light.tx})
@@ -236,8 +236,8 @@ call s:Hi('Visual',        {'bg': s:variants.light.ui_2})
 call s:Hi('VisualNOS',     {'bg': s:variants.light.ui_3})
 call s:Hi('MatchParen',    {'bg': s:variants.light.ui})
 
-" UI section missing from the original, completed from upstream base.lua.
-" (Without it, StatusLine/Pmenu/etc. fell back to Vim's pink/grey defaults.)
+" Section UI manquante dans l'original, completee depuis base.lua upstream.
+" (Sans elle, StatusLine/Pmenu/etc. tombaient sur les defauts rose/gris de Vim.)
 call s:Hi('StatusLine',   {'fg': s:variants.light.tx,   'bg': s:variants.light.ui_3})
 call s:Hi('StatusLineNC', {'fg': s:variants.light.tx_2, 'bg': s:variants.light.ui})
 call s:Hi('VertSplit',    {'fg': s:variants.light.ui_3, 'bg': 'NONE'})
@@ -257,16 +257,16 @@ call s:Hi('NormalFloat',  {'fg': s:variants.light.tx_2, 'bg': s:variants.light.b
 call s:Hi('FloatBorder',  {'fg': s:variants.light.tx_3, 'bg': s:variants.light.bg})
 call s:Hi('Title',        {'fg': s:variants.light.bl,   'bg': 'NONE', 'style': 'bold'})
 call s:Hi('Directory',    {'fg': s:variants.light.bl,   'bg': 'NONE'})
-" fix: the upstream lua references c['orange']/c['blue'] that do not exist (nil).
-" We use the real or (600) and bl (600).
+" fix: l'upstream lua reference c['orange']/c['blue'] inexistants (nil).
+" On utilise or (600) et bl (600) reels.
 call s:Hi('MoreMsg',      {'fg': s:variants.light.or,   'bg': 'NONE'})
 call s:Hi('Question',     {'fg': s:variants.light.or,   'bg': 'NONE'})
 call s:Hi('ModeMsg',      {'fg': 'NONE', 'bg': s:variants.light.bg_2})
 call s:Hi('MsgArea',      {'fg': 'NONE', 'bg': s:variants.light.bg_2})
-" fix: upstream WarningMsg in re on bg, we keep it (deliberate upstream).
+" fix: upstream WarningMsg en re sur bg, on garde (delibere upstream).
 call s:Hi('WarningMsg',   {'fg': s:variants.light.re,   'bg': s:variants.light.bg})
 call s:Hi('ErrorMsg',     {'fg': s:variants.light.re_2, 'bg': 'NONE', 'style': 'bold'})
-" fix: QuickFixLine pointed to c['ui2_blue'] which does not exist (nil). Fallback to ui_2.
+" fix: QuickFixLine pointait vers c['ui2_blue'] inexistant (nil). Repli ui_2.
 call s:Hi('QuickFixLine', {'bg': s:variants.light.ui_2})
 call s:Hi('Whitespace',   {'fg': s:variants.light.tx_3, 'bg': 'NONE'})
 

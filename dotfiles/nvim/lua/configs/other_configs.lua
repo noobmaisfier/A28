@@ -146,13 +146,13 @@ require("telescope").setup {
   },
   extensions = {
     fzf = {
-      fuzzy = true, -- enables fuzzy search
-      override_generic_sorter = true, -- replaces the generic sorter
-      override_file_sorter = true, -- replaces the file sorter
-      case_mode = "smart_case", -- smart case mode
+      fuzzy = true, -- active la recherche floue
+      override_generic_sorter = true, -- remplace le sorter générique
+      override_file_sorter = true, -- remplace le sorter de fichiers
+      case_mode = "smart_case", -- mode de casse intelligent
     },
   },
 }
 
--- Load the fzf-native extension if installed
+-- Charger l'extension fzf-native si installée
 pcall(require("telescope").load_extension, "fzf")

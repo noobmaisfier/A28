@@ -1,8 +1,8 @@
 #!/bin/bash
-# id-86 - flexoki-theme: compatibility shim, delegates to change-theme.
+# id-86 - flexoki-theme : shim de compatibilite, delegue a change-theme.
 # Usage: flexoki-theme [flexoki-light|mocha|aurora|github-light|nord|tokyo-night|gruvbox-dark|toggle|status]
-# Kept for existing callers (external scripts); the logic lives
-# in change-theme (a single script for all 7 themes).
+# Conserve pour les appels existants (scripts externes) ; la logique vit
+# dans change-theme (un seul script pour les 7 themes).
 
 set -u
 
@@ -12,5 +12,5 @@ if [[ -x "$HERE/change-theme" ]]; then
     exec "$HERE/change-theme" "$@"
 fi
 
-echo "change-theme not found in $HERE" >&2
+echo "change-theme introuvable dans $HERE" >&2
 exit 1

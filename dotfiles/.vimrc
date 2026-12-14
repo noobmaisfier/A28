@@ -1,13 +1,13 @@
-" Copy in visual mode: select + copy to wl-copy
+" Copier en mode visuel : sélection + copie dans wl-copy
 xnoremap <silent> y y:call system('wl-copy', @")<CR>
 
-" Copy a line with yy and send it to wl-copy
+" Copier une ligne avec yy et envoyer dans wl-copy
 nnoremap <silent> yy yy:call system('wl-copy', @")<CR>
 
-" Paste from the system clipboard with "+p
+" Coller depuis le presse-papiers système avec "+p
 nnoremap <silent> "+p :let @"=substitute(system('wl-paste --no-newline'), '\r', '', 'g')<CR>p
 
-" Paste from the primary clipboard with "*p
+" Coller depuis le presse-papiers primaire avec "*p
 nnoremap <silent> "*p :let @"=substitute(system('wl-paste --no-newline --primary'), '\r', '', 'g')<CR>p
 
 
@@ -16,52 +16,52 @@ set nocompatible
 set termguicolors
 "set t_Co=256
 
-syntax on           " Enable syntax highlighting
-filetype on         " Enable file type detection
-filetype plugin on  " Enable file type specific plugins
-filetype indent on  " Enable file type specific indentation
+syntax on           " Active la coloration syntaxique
+filetype on         " Active la détection du type de fichier
+filetype plugin on  " Active les plugins spécifiques au type de fichier
+filetype indent on  " Active l'indentation spécifique au type de fichier
 
 cmap w!! w !sudo tee > /dev/null %
 
 
-" Enable syntax highlighting
+" Activer la coloration syntaxique
 syntax on
 
-" Enable line numbers
+" Activer le numéro de ligne
 "set number
 
-" Highlight search matches
+" Mettre en surbrillance la recherche
 " set hlsearch
 
-" Ignore case when searching
+" Ignorer la casse lors de la recherche
 set ignorecase
 set smartcase
 
-" Search as you type
+" Rechercher pendant que tu tapes
 set incsearch
 
-" Keep smart indentation
+" Garder une indentation intelligente
 set autoindent
 set smartindent
 
-" Use spaces instead of tabs
+" Utiliser des espaces au lieu de tabulations
 set expandtab
 set tabstop=4
 set shiftwidth=4
 
-" Keep a margin of lines around the cursor
+" Garder une ligne de marge autour du curseur
 set scrolloff=5
 
-" Enable mouse mode
+" Activer le mode souris
 set mouse=a
 
-" Automatically save before quitting or switching buffers
+" Sauvegarder automatiquement avant de quitter ou de changer de buffer
 "autocmd BufLeave * silent! write
 
-" Enable the enhanced status bar
+" Activer la barre de statut améliorée
 "set laststatus=2
 
-" Show matching lines between ( ) { }
+" Afficher les lignes correspondantes entre ( ) { }
 set showmatch
 
 
@@ -81,44 +81,44 @@ call plug#end()
 source ~/.vim/mappings.vim
 
 
-" Launch NERDTree with F2
+" Lancer NERDTree avec F2
 map <F2> :NERDTreeToggle<CR>
 
-" Automatically enable Goyo when Vim starts
+" Active Goyo automatiquement à l'ouverture de Vim
 " autocmd VimEnter * Goyo
 
 
 inoremap jj <Esc>
 
-" default rice theme: catppuccin mocha
+" theme par defaut du rice : catppuccin mocha
 set background=dark
 colorscheme catppuccin_mocha
 "colorscheme flexoki_light
 
 nnoremap ; :
 
-" 6. Automatically enable which-key on leader
+" 6. Activer which-key automatiquement sur leader
 let mapleader = " "
 nnoremap <silent> <leader> :WhichKey '<Space>'<CR>
 
 
-" NERDTree mappings
-nnoremap <silent> <leader>n :NERDTreeToggle<CR>       " Open/close NERDTree
-nnoremap <silent> <leader>f :NERDTreeFind<CR>         " Find the current file in NERDTree
+" Mappings NERDTree
+nnoremap <silent> <leader>n :NERDTreeToggle<CR>       " Ouvrir/fermer NERDTree
+nnoremap <silent> <leader>f :NERDTreeFind<CR>         " Trouver fichier courant dans NERDTree
 
-" Toggle between the NERDTree window and the active editing window
+" Basculer entre fenêtre NERDTree et fenêtre d'édition active
 function! ToggleNERDTreeWindow()
-  " Check whether NERDTree is open
+  " Vérifier si NERDTree est ouvert
   if exists("t:NERDTreeBufName")
-    " If we are in NERDTree, go to the previous window (editor)
+    " Si on est dans NERDTree, aller à la fenêtre précédente (éditeur)
     if &filetype ==# 'nerdtree'
       wincmd p
     else
-      " Otherwise, find the NERDTree window and move to it
+      " Sinon, chercher la fenêtre NERDTree et s’y déplacer
       exec "NERDTreeFocus"
     endif
   else
-    echo "NERDTree is not open"
+    echo "NERDTree n'est pas ouvert"
   endif
 endfunction
 

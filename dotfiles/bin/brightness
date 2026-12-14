@@ -1,15 +1,15 @@
 #!/bin/bash
-# brightness.sh - backlight adjustment.
-# No notification here: kumizo already shows its OSD (brightness service).
+# brightness.sh - reglage du retroeclairage.
+# Pas de notification ici : kumizo affiche deja son OSD (service brightness).
 
-# First backlight device (multi-GPU safe)
+# Premier peripherique backlight (robuste multi-GPU)
 DEV=$(brightnessctl -m 2>/dev/null | head -n 1 | cut -d, -f1)
 if [[ -z "$DEV" ]]; then
-    echo "brightness: no backlight device" >&2
+    echo "brightness: aucun peripherique backlight" >&2
     exit 1
 fi
 
-# Current brightness in percent
+# Luminosite actuelle en pourcent
 get_brightness() {
     brightnessctl -m -d "$DEV" | awk -F, '{print substr($4, 1, length($4)-1)}'
 }

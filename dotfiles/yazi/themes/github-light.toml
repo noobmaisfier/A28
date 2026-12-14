@@ -1,9 +1,9 @@
-# GitHub Light for yazi - NO EXISTING PORT, built from the
-# setup's flexoki-light.toml template with the Primer light scale (github_light).
-# Flexoki Light for yazi - https://stephango.com/flexoki
-# Docs: https://yazi-rs.github.io/docs/configuration/theme (v26.9.1)
-# Choice: series 600 for text on a light background (contrast),
-# series 400 for vivid accents (markers, errors).
+# GitHub Light pour yazi - PAS DE PORT EXISTANT, construit depuis le gabarit
+# flexoki-light.toml du setup avec l'echelle Primer light (github_light).
+# Flexoki Light pour yazi - https://stephango.com/flexoki
+# Doc : https://yazi-rs.github.io/docs/configuration/theme (v26.9.1)
+# Choix : serie 600 pour le texte sur fond clair (contraste),
+# serie 400 pour les accents vifs (marqueurs, erreurs).
 
 [app]
 overall = { bg = "#FFFFFF" }
@@ -120,12 +120,12 @@ rules = [
 	# Images / audio / video
 	{ mime = "image/*", fg = "#8250DF" },
 	{ mime = "{audio,video}/*", fg = "#8250DF" },
-	# Empty files
+	# Fichiers vides
 	{ mime = "inode/empty", fg = "#8C959F" },
-	# Broken links
+	# Liens casses
 	{ url = "*", is = "orphan", fg = "#CF222E", bold = true },
 	# Executables
 	{ url = "*", is = "exec", fg = "#116329", bold = true },
-	# Folders
+	# Dossiers
 	{ url = "*/", fg = "#0969DA", bold = true },
 ]

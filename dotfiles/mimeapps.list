@@ -12,12 +12,16 @@ video/webm=mpv.desktop
 x-scheme-handler/antigravity=antigravity.desktop
 image/png=org.gnome.gThumb.desktop
 text/markdown=userapp- foot -e vim %f-JLONX3.desktop
+text/plain=userapp- foot -e vim %f-JLONX3.desktop
+audio/x-mod=userapp- foot -e vim %f-JLONX3.desktop
 
 [Added Associations]
 video/x-matroska=mpv.desktop;com.github.rafostar.Clapper.desktop;
 video/mp4=mpv.desktop;
 video/webm=mpv.desktop;
 image/png=helium.desktop;org.gnome.gThumb.desktop;
-application/pdf=ai.storyteller.pdfcraft.desktop;atril.desktop;helium.desktop;
+application/pdf=atril.desktop;ai.storyteller.pdfcraft.desktop;helium.desktop;
 image/jpeg=org.gnome.gThumb.desktop;
 text/markdown=userapp- foot -e vim %f-JLONX3.desktop;vim.desktop;
+text/plain=userapp- foot -e vim %f-JLONX3.desktop;
+audio/x-mod=userapp- foot -e vim %f-JLONX3.desktop;

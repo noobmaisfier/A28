@@ -11,22 +11,22 @@ map("i", "jj", "<ESC>")
 -- nvim-tree
 --map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Toggle NvimTree" })
 
--- Disable netrw (default Vim plugin) to avoid conflicts
+-- Désactiver netrw (plugin Vim par défaut) pour éviter conflits
 
--- Load nvim-tree with basic options
+-- Charger nvim-tree avec options basiques
 
 local api = require "nvim-tree.api"
 
--- Function to toggle between nvim-tree and the active buffer
+-- Fonction pour basculer entre nvim-tree et buffer actif
 local function toggle_nvim_tree_focus()
   local bufnr = vim.api.nvim_get_current_buf()
   local ft = vim.api.nvim_buf_get_option(bufnr, "filetype")
 
   if ft == "NvimTree" then
-    -- If we are in NvimTree, go back to the previous window
+    -- Si on est dans NvimTree, revenir à la fenêtre précédente
     vim.cmd "wincmd p"
   else
-    -- Otherwise, focus the NvimTree window (opens it if closed)
+    -- Sinon, focus sur la fenêtre NvimTree (ouvre si fermée)
     if not pcall(api.tree.focus) then
       api.tree.toggle()
     end
@@ -52,29 +52,29 @@ local wk = require "which-key"
 -- Lspsaga
 wk.add({
   { "<leader>l", group = "Lspsaga" },
-  { "<leader>la", "<cmd>Lspsaga code_action<cr>", desc = "LSP: Code Action" },
-  { "<leader>lc", "<cmd>Lspsaga show_cursor_diagnostics<cr>", desc = "LSP: Cursor Diagnostics" },
-  { "<leader>ld", "<cmd>Lspsaga goto_definition<cr>", desc = "LSP: Go to Definition" },
-  { "<leader>lf", "<cmd>Lspsaga finder<cr>", desc = "LSP: Search" },
-  { "<leader>lh", "<cmd>Lspsaga hover_doc<cr>", desc = "LSP: Hover Doc" },
-  { "<leader>ll", "<cmd>Lspsaga show_line_diagnostics<cr>", desc = "LSP: Show Line Diagnostics" },
-  { "<leader>lo", "<cmd>Lspsaga outline<cr>", desc = "LSP: Outline" },
-  { "<leader>lp", "<cmd>Lspsaga preview_definition<cr>", desc = "LSP: Preview Definition" },
-  { "<leader>lr", "<cmd>Lspsaga rename<cr>", desc = "LSP: Rename" },
-  -- { "<leader>ls", "<cmd>Lspsaga signature_help<cr>", desc = "LSP: Signature Help" },
+  { "<leader>la", "<cmd>Lspsaga code_action<cr>", desc = "LSP: Action de code" },
+  { "<leader>lc", "<cmd>Lspsaga show_cursor_diagnostics<cr>", desc = "LSP: Diagnostics du curseur" },
+  { "<leader>ld", "<cmd>Lspsaga goto_definition<cr>", desc = "LSP: Aller à la définition" },
+  { "<leader>lf", "<cmd>Lspsaga finder<cr>", desc = "LSP: Recherche" },
+  { "<leader>lh", "<cmd>Lspsaga hover_doc<cr>", desc = "LSP: Doc Survol" },
+  { "<leader>ll", "<cmd>Lspsaga show_line_diagnostics<cr>", desc = "LSP: Afficher les diagnostics de ligne" },
+  { "<leader>lo", "<cmd>Lspsaga outline<cr>", desc = "LSP: Plan" },
+  { "<leader>lp", "<cmd>Lspsaga preview_definition<cr>", desc = "LSP: Aperçu de la définition" },
+  { "<leader>lr", "<cmd>Lspsaga rename<cr>", desc = "LSP: Renommer" },
+  -- { "<leader>ls", "<cmd>Lspsaga signature_help<cr>", desc = "LSP: Aide à la signature" },
   {
     "<leader>lw",
     "<cmd>Lspsaga show_workspace_diagnostics<cr>",
-    desc = "LSP: Show Workspace Diagnostics",
+    desc = "LSP: Afficher les diagnostics de l'espace de travail",
   },
-}, { mode = "n" }) -- optional: you can specify the mode here (normal by default)
+}, { mode = "n" }) -- optionnel : vous pouvez préciser le mode ici (normal par défaut)
 
 -- ui
 
 wk.add({
   { "<leader>u", group = "UI / Visual" },
 
-  -- Toggle virtual text (inline errors)
+  -- Toggle virtual text (erreurs inline)
   {
     "<leader>ui",
     function()
@@ -86,7 +86,7 @@ wk.add({
     desc = "Toggle Virtual Text (inline errors)",
   },
 
-  -- Toggle display of line numbers (number and relativenumber)
+  -- Toggle affichage des numéros de ligne (number et relativenumber)
   {
     "<leader>un",
     function()
@@ -99,7 +99,7 @@ wk.add({
     desc = "Toggle Line Numbers",
   },
 
-  -- Toggle Zen Mode with folke/zen-mode.nvim
+  -- Toggle Zen Mode avec folke/zen-mode.nvim
   {
     "<leader>uz",
     function()

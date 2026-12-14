@@ -1,9 +1,12 @@
-**This repository is intended to be used as a configuration by NvChad users!**
+**Ce dépôt est destiné à être utilisé comme configuration par les utilisateurs de NvChad !**
 
-- The main NvChad repository (NvChad/NvChad) is used as a plugin by this repository.
-- So you simply import its modules, like `require "nvchad.options"`, `require "nvchad.mappings"`
-- You can therefore delete the .git of this repository (when you clone it locally) or fork it :)
+- Le dépôt principal de NvChad (NvChad/NvChad) est utilisé comme un plugin par ce dépôt.
+- Ainsi, vous importez simplement ses modules, comme `require "nvchad.options"`, `require "nvchad.mappings"`
+- Vous pouvez donc supprimer le .git de ce dépôt (lorsque vous le clonez localement) ou le forker :)
 
-## Credits
+## Crédits
 
-1) The Lazyvim starter https://github.com/LazyVim/starter inspired the NvChad starter. It made a lot of things easier!
+1) Le starter Lazyvim https://github.com/LazyVim/starter a inspiré le starter de NvChad. Cela a rendu beaucoup de choses plus faciles !
+
+
+

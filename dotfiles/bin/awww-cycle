@@ -1,13 +1,13 @@
 #!/bin/bash
-# awww-cycle - slideshow through the rice's wallpaper pools via awww.
-# Usage: awww-cycle [next|prev]  (no arg: show the current index again or the first image)
-# Pool inferred from ~/.cache/flexoki-theme; index in ~/.cache/awww-index.
-# Starts awww-daemon if missing (sway autostart: plain `exec awww-cycle`).
+# awww-cycle - diaporama des pools du rice via awww.
+# Usage: awww-cycle [next|prev]  (sans arg : reaffiche l'index courant ou la 1re image)
+# Pool deduit de ~/.cache/flexoki-theme ; index dans ~/.cache/awww-index.
+# Demarre awww-daemon si absent (autostart sway : simple `exec awww-cycle`).
 
 set -e
 
-# awww binaries: /usr/bin on Arch (package), ~/.local/bin or ~/.cargo/bin
-# on Debian (source build). Required under systemd/sway with a reduced PATH.
+# Binaires awww : /usr/bin sur Arch (paquet), ~/.local/bin ou ~/.cargo/bin
+# sur Debian (build source). Indispensable sous systemd/sway au PATH reduit.
 for d in "$HOME/.local/bin" "$HOME/.cargo/bin"; do
     case ":$PATH:" in *":$d:"*) ;; *) PATH="$d:$PATH" ;; esac
 done
@@ -31,13 +31,13 @@ pool_for() {
 
 trans_for() {
     case "$1" in
-        aurora) echo "wave" ;;       # wavy sweep, hacker-ish
-        tokyo-night) echo "center" ;; # circle from the center, neon
-        *) echo "simple" ;;           # sober fade
+        aurora) echo "wave" ;;       # balayage onduleux, hacker
+        tokyo-night) echo "center" ;; # cercle depuis le centre, neon
+        *) echo "simple" ;;           # fondu sobre
     esac
 }
 
-# daemon: start it if missing, wait for the socket (max ~5 s)
+# daemon : demarre si absent, attend le socket (max ~5 s)
 if ! pgrep -x awww-daemon >/dev/null 2>&1; then
     setsid -f awww-daemon </dev/null >/dev/null 2>&1
     for _ in $(seq 1 25); do
@@ -53,7 +53,7 @@ trans="$(trans_for "$theme")"
 dir="$POOL_BASE/$pool"
 
 mapfile -t imgs < <(find "$dir" -maxdepth 1 -type f -o -type l | sort)
-[[ ${#imgs[@]} -eq 0 ]] && { echo "awww-cycle: empty pool ($dir)" >&2; exit 1; }
+[[ ${#imgs[@]} -eq 0 ]] && { echo "awww-cycle: pool vide ($dir)" >&2; exit 1; }
 
 cmd="${1:-current}"
 current=""

@@ -1,5 +1,5 @@
-" Gruvbox Dark for Vim - morhetz/gruvbox palette, structure derived from nord-vim.
-" Gruvbox port: adapted from the nord-vim colorscheme (Sven Greb, MIT).
+" Gruvbox Dark for Vim - palette morhetz/gruvbox, structure derivee de nord-vim.
+" Port gruvbox : adapte du colorscheme nord-vim (Sven Greb, MIT).
 
 if version > 580
   hi clear

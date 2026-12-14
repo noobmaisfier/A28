@@ -1,7 +1,7 @@
-" Aurora for Vim - NO EXISTING PORT, built by hand.
-" Aurora shell palette (~/.iCode/kumizo/examples/aurora/src/theme.rs,
-" "Aurora" entry, GREEN accent #00E8C6). Fixed 2026-10-10: replaces
-" the old purple aurora.vim (ray-x). Requires termguicolors.
+" Aurora for Vim - PAS DE PORT EXISTANT, construit a la main.
+" Palette du shell aurora (~/.iCode/kumizo/examples/aurora/src/theme.rs,
+" entree "Aurora", accent VERT #00E8C6). Corrige le 2026-10-10 : remplace
+" l'ancien aurora.vim violet (ray-x). Requiert termguicolors.
 " vim:fileencoding=utf-8
 
 if exists('g:colors_name')

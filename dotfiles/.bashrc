@@ -18,3 +18,7 @@ export PATH="$HOME/.kilo/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="$HOME/.local/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/nm69/.local/bin:$PATH"

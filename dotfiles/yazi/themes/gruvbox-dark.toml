@@ -1,5 +1,5 @@
-# Gruvbox Dark for yazi - derived from the nord.toml template
-# (official morhetz/gruvbox palette, dark variant).
+# Gruvbox Dark pour yazi - derive du gabarit nord.toml
+# (palette officielle morhetz/gruvbox, variante dark).
 [mgr]
 # NOTE: can be combined with tmTheme (sublime colorshceme file) for preview code highlight
 # syntect_theme = "path/to/tmTheme"

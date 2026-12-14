@@ -1,2 +1,2 @@
-" Personal mappings (empty file, required by ~/.vimrc line 81)
-" Add your mappings below.
+" Mappings personnels (fichier vide, requis par ~/.vimrc ligne 81)
+" Ajouter vos mappings ci-dessous.

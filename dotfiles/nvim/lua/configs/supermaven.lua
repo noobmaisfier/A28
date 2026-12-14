@@ -1,5 +1,5 @@
--- Inactive: the supermaven plugin is commented out in lua/plugins/init.lua.
--- Kept for reuse: uncomment the block and the plugin.
+-- Inactif : le plugin supermaven est commente dans lua/plugins/init.lua.
+-- Conserve pour reutilisation : decommenter le bloc et le plugin.
 --[[
 require("supermaven-nvim").setup {
   lazy = "true",

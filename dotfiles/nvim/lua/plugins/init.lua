@@ -50,7 +50,7 @@ return {
     },
   },
 
-  -- supermaven (disabled: do not install automatically)
+  -- supermaven (desactive : ne pas installer automatiquement)
   -- {
   --   "supermaven-inc/supermaven-nvim",
   --   event = "VeryLazy",

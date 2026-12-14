@@ -21,10 +21,10 @@ export PATH="/usr/lib/ccache/bin:$PATH"
 export EDITOR='vim'
 export EXA_ICON_SPACING=2
 
-# Default command for fzf (use fd if installed)
+# Commande par défaut pour fzf (utiliser fd si installé)
 export FZF_DEFAULT_COMMAND="fd --type f -H"
 
-# Default options for fzf
+# Options par défaut pour fzf
 export FZF_DEFAULT_OPTS="
 --height 70%
 --reverse
@@ -39,9 +39,9 @@ export FZF_DEFAULT_OPTS="
 --marker='✓'
 "
 
-# fzf colors per theme: change-theme writes ~/.cache/fzf-theme
-# (an FZF_DEFAULT_OPTS export snippet); new shells adopt the theme
-# without sed. Official Flexoki:
+# Couleurs fzf par theme : change-theme ecrit ~/.cache/fzf-theme
+# (snippet export FZF_DEFAULT_OPTS) ; les nouveaux shells adoptent le theme
+# sans sed. Flexoki officiel :
 # https://github.com/kepano/flexoki/tree/main/fzf
 [ -f ~/.cache/fzf-theme ] && . ~/.cache/fzf-theme
 
@@ -127,7 +127,7 @@ fi
 
 #export BAT_THEME_LIGHT="Coldark-Cold"
 #
-# Local secrets (API keys): outside the repo, in ~/.config/id-86/secrets.sh
+# Secrets locaux (cles API) : hors depot, dans ~/.config/id-86/secrets.sh
 [ -f "$HOME/.config/id-86/secrets.sh" ] && . "$HOME/.config/id-86/secrets.sh"
 
 # pnpm
@@ -146,3 +146,15 @@ export PATH="$HOME/.kilo/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="$HOME/.local/bin:$PATH"
+
+# >>> LazyDB installer >>>
+case ":$PATH:" in
+    *:/home/nm69/.local/bin:*) ;;
+    *) export PATH=/home/nm69/.local/bin:"$PATH" ;;
+esac
+# <<< LazyDB installer <<<
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/nm69/.local/bin:$PATH"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion

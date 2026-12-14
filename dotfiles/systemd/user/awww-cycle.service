@@ -1,5 +1,5 @@
 [Unit]
-Description=Next wallpaper from the pool (awww)
+Description=Fond d'ecran suivant du pool (awww)
 
 [Service]
 Type=oneshot

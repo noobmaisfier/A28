@@ -1,5 +1,5 @@
--- Aurora for NvChad/base46: palette of the aurora shell
--- (~/.iCode/kumizo theme.rs, entry "Aurora").
+-- Aurora pour NvChad/base46 : palette du shell aurora
+-- (~/.iCode/kumizo theme.rs, entree "Aurora").
 -- bg #0b0e14, accent #00e8c6, accent2 #8b7cff.
 
 local M = {}

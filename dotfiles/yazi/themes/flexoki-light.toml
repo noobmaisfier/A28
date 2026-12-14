@@ -1,7 +1,7 @@
-# Flexoki Light for yazi - https://stephango.com/flexoki
-# Docs: https://yazi-rs.github.io/docs/configuration/theme (v26.9.1)
-# Choice: series 600 for text on a light background (contrast),
-# series 400 for vivid accents (markers, errors).
+# Flexoki Light pour yazi - https://stephango.com/flexoki
+# Doc : https://yazi-rs.github.io/docs/configuration/theme (v26.9.1)
+# Choix : serie 600 pour le texte sur fond clair (contraste),
+# serie 400 pour les accents vifs (marqueurs, erreurs).
 
 [app]
 overall = { bg = "#FFFCF0" }
@@ -118,12 +118,12 @@ rules = [
 	# Images / audio / video
 	{ mime = "image/*", fg = "#A02F6F" },
 	{ mime = "{audio,video}/*", fg = "#5E409D" },
-	# Empty files
+	# Fichiers vides
 	{ mime = "inode/empty", fg = "#B7B5AC" },
-	# Broken links
+	# Liens casses
 	{ url = "*", is = "orphan", fg = "#AF3029", bold = true },
 	# Executables
 	{ url = "*", is = "exec", fg = "#66800B", bold = true },
-	# Folders
+	# Dossiers
 	{ url = "*/", fg = "#205EA6", bold = true },
 ]
